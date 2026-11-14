@@ -23,9 +23,30 @@ if [ -d "${GOPATH}/bin" ]; then
     PATH="${GOPATH}/bin:${PATH}"
 fi
 
+if [ -d "${HOME}/.kube" ]; then
+    kubeconfig_file_paths="$(mktemp)"
+
+    # addition of mindepth option prevents output containing dir itself
+    find \
+        "${HOME}/.kube" \
+        -mindepth 1 \
+        -maxdepth 1 \
+        -type "f" \
+        -exec grep --files-with-matches "kind: Config" "{}" ";" \
+        > "${kubeconfig_file_paths}"
+
+    while read -r kubeconfig_file_path; do
+        if [ "${KUBECONFIG}" ]; then
+            KUBECONFIG="${kubeconfig_file_path}:${KUBECONFIG}"
+        else
+            KUBECONFIG="${kubeconfig_file_path}"
+        fi
+    done < "${kubeconfig_file_paths}"
+fi
+
 # File existence is system dependent and not guaranteed for sourcing (SC1091).
 # shellcheck source=/dev/null
 [ -r "${HOME}/.rc.local" ] && . "${HOME}/.rc.local"
 
 export GIT_REPOS_PATH PYENV_ROOT NVM_DIR DEBEMAIL DEBFULLNAME EDITOR \
-    OPENCODE_CONFIG GOPATH PATH
+    OPENCODE_CONFIG GOPATH PATH KUBECONFIG

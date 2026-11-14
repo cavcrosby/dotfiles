@@ -134,6 +134,8 @@ fi
 
 if (( ANSI_COLOR_SUPPORT )) || (tput setf && tput setb) > "/dev/null" 2>&1; then
     alias ls="ls --color=auto"
+
+    # shellcheck disable=SC2032 # remedies not applicable to startup files
     alias grep="grep --color=auto"
     alias fgrep="fgrep --color=auto"
     alias egrep="egrep --color=auto"

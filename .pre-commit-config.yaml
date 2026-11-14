@@ -13,6 +13,14 @@ repos:
     rev: v0.13.0
     hooks:
       - id: shellcheck
+        files: |
+          (?x)^(
+            bash/\.bash_profile|
+            bash/\.bashrc|
+            shell/\.rc
+          )$
+        types:
+          - file
 
   - repo: https://github.com/betterleaks/betterleaks.git
     rev: v1.8.1
