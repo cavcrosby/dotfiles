@@ -151,7 +151,6 @@ ifneq ($(realpath ./git/.gitconfig.local),)
 >	chmod 600 "./git/.gitconfig.local"
 endif
 >	chmod 600 "./msmtp/.netrc"
->	chmod 600 "./opencode/.config/opencode/opencode.json"
 ifneq ($(realpath ./opencode/.config/opencode/opencode.json.local),)
 >	chmod 600 "./opencode/.config/opencode/opencode.json.local"
 endif
