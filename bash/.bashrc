@@ -106,9 +106,9 @@ genpass() {
 
 ssh_keygen() {
     ssh-keygen \
-        -t "ed25519" \
+        -t "mldsa44-ed25519" \
         -C "${LOGNAME}@${HOSTNAME} $(date)" \
-        -f "${HOME}/.ssh/id_ed25519_${HOSTNAME}.$(date "+%Y-%m-%dT%H:%M:%S")" \
+        -f "${HOME}/.ssh/id_mldsa44_ed25519_${HOSTNAME}.$(date "+%Y-%m-%dT%H:%M:%S")" \
         -N ""
 }
 
