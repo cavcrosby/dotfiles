@@ -10,7 +10,7 @@ repos:
       - id: check-added-large-files
 
   - repo: https://github.com/cavcrosby/shellcheck-precommit.git
-    rev: v0.13.0
+    rev: v0.14.0
     hooks:
       - id: shellcheck
         files: |
@@ -23,12 +23,12 @@ repos:
           - file
 
   - repo: https://github.com/betterleaks/betterleaks.git
-    rev: v1.8.1
+    rev: v1.10.1
     hooks:
       - id: betterleaks
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit.git
-    rev: v1.5.4
+    rev: v1.12.0
     hooks:
       - id: tombi-lint
       - id: tombi-format
@@ -43,4 +43,4 @@ repos:
           - yaml
           - json
         additional_dependencies:
-          - prettier@3.9.8
+          - prettier@3.10.2
