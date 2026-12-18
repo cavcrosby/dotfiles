@@ -3,6 +3,5 @@
 /.conf
 /aws/.aws/credentials
 /docker/.docker/config.json
-/git/.git-credentials
 /msmtp/.netrc
 /rclone/.rclone.conf
