@@ -10,12 +10,6 @@ COMMON_CONFIGS_FILE = .conf
 local_config_files_vars = \
 	$${RCLONE_DRIVE_TOKEN_}\
 	$${RCLONE_DRIVE_ROOT_FOLDER_ID_}\
-	$${AWS_ACCESS_KEY_ID_}\
-	$${AWS_ACCESS_KEY_ID_OPENTOFU}\
-	$${AWS_ACCESS_KEY_ID_TFSTATES}\
-	$${AWS_SECRET_ACCESS_KEY_}\
-	$${AWS_SECRET_ACCESS_KEY_OPENTOFU}\
-	$${AWS_SECRET_ACCESS_KEY_TFSTATES}\
 	$${MSMTP_GMAIL_PASSWORD}\
 	$${ENCODED_DOCKER_HUB_AUTH_STR}
 
@@ -40,12 +34,6 @@ cat << '_EOF_'
 
 export RCLONE_DRIVE_TOKEN_=''
 export RCLONE_DRIVE_ROOT_FOLDER_ID_=""
-export AWS_ACCESS_KEY_ID_=""
-export AWS_ACCESS_KEY_ID_OPENTOFU=""
-export AWS_ACCESS_KEY_ID_TFSTATES=""
-export AWS_SECRET_ACCESS_KEY_=""
-export AWS_SECRET_ACCESS_KEY_OPENTOFU=""
-export AWS_SECRET_ACCESS_KEY_TFSTATES=""
 export MSMTP_GMAIL_PASSWORD=""
 export DOCKER_HUB_API_TOKEN=""
 
@@ -145,7 +133,6 @@ ${UNINSTALL}:
 .PHONY: ${CHMOD_FILES}
 ${CHMOD_FILES}: ${COMMON_CONFIGS_FILE}
 >	chmod 600 "./${COMMON_CONFIGS_FILE}"
->	chmod 600 "./aws/.aws/credentials"
 >	chmod 600 "./docker/.docker/config.json"
 >	chmod 644 "./git/.gitconfig"
 ifneq ($(realpath ./git/.gitconfig.local),)

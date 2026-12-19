@@ -1,7 +1,6 @@
 .python-version
 *.local
 /.conf
-/aws/.aws/credentials
 /docker/.docker/config.json
 /msmtp/.netrc
 /rclone/.rclone.conf
